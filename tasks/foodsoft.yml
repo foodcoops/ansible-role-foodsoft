@@ -1,7 +1,9 @@
 ---
 - name: "Foodsoft | Configure git safe.directory"
-  ansible.builtin.command:
-    cmd: " git config --global --add safe.directory {{ foodsoft_home }}"
+  community.general.git_config:
+    name: safe.directory
+    value: "{{ foodsoft_home }}"
+    scope: global
 
 - name: "Foodsoft | get latest tag"
   ansible.builtin.shell:
