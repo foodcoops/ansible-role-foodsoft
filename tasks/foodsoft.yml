@@ -5,12 +5,6 @@
     value: "{{ foodsoft_home }}"
     scope: global
 
-- name: "Foodsoft | get latest tag"
-  ansible.builtin.shell:
-    cmd: curl -sL "{{ foodsoft_git_latest_tag_url }}" | jq -r '.[0].name'
-  register: latest_tag
-  changed_when: false
-
 - name: "Foodsoft | clone repository"
   ansible.builtin.git:
     repo: "{{ foodsoft_git_url }}"
